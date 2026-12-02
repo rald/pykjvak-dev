@@ -17,7 +17,7 @@ for line in fin:
 
 
 
-tokens = Lexer.lex("1 Jn 2:3")
+tokens = Lexer.lex("1 Jn 2:3-5")
 
 for token in tokens:
 	print(token)

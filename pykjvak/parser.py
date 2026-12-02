@@ -29,14 +29,21 @@ class Parser:
                 return info.bnum
         return 0
 
+    def get_bname(self, bnum: int) -> str | None:
+        target = bnum
+        for info in self.infos:
+            if target == info.bnum:
+                return info.bname
+        return None
+
     def p0(self) -> None:
         token = self.get_token()
         if token is None:
             return
 
         if token.type == TokenType.STRING:
-            self.bname = token.text
             self.bnum = self.get_bnum(self.bname)
+            slef.bname = self.get_bname(self.bnum)
             self.i += 1
             self.p1()
             return
@@ -47,8 +54,8 @@ class Parser:
             and next_token is not None
             and next_token.type == TokenType.STRING
         ):
-            self.bname = f"{token.text} {next_token.text}"
-            self.bnum = self.get_bnum(self.bname)
+            self.bnum = self.get_bnum(f"{token.text} {next_token.text}")
+            self.bname = self.get_bname(self.bnum)
             self.i += 2
             self.p1()
 
@@ -82,7 +89,14 @@ class Parser:
             self.svnum = int(token.text)
             self.evnum = int(token.text)
             self.i += 1
-            cites.append(Cite(bname,bnum,scnum,ecnum,svnum,evnum))
+            self.cites.append(Cite(
+                self.bname,
+                self.bnum,
+                self.scnum,
+                self.ecnum,
+                self.svnum,
+                self.evnum
+            ))
             return
 
     def parse(self):

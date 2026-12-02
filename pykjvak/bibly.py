@@ -17,10 +17,13 @@ for line in fin:
 
 
 
-tokens = Lexer.lex("1 John 2:3")
+tokens = Lexer.lex("1 Jn 2:3")
 
 for token in tokens:
 	print(token)
 
 parser = Parser(infos,tokens)
 cites = parser.parse()
+
+for cite in cites:
+    print(cite)
